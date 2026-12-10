@@ -1,4 +1,4 @@
-// Three principles as numbered hairline rows (deliberately NOT an icon-in-circle grid).
+// Three principles as numbered hairline rows 
 const principles = [
   {
     n: "01",

@@ -7,8 +7,12 @@ export default function Footer() {
           <p className="meta mt-2 text-charcoal/60">Bengaluru • Goa</p>
         </div>
         <div className="text-sm leading-relaxed md:text-right">
-          <a href="mailto:studio@studioaarav.in" className="hover:text-bronze">studio@studioaarav.in</a>
-          <p className="meta mt-3 text-charcoal/60">© {new Date().getFullYear()} Studio Aarav</p>
+          <a href="mailto:studio@studioaarav.in" className="hover:text-bronze">
+            studio@studioaarav.in
+          </a>
+          <p className="meta mt-3 text-charcoal/60">
+            © {new Date().getFullYear()} Studio Aarav
+          </p>
         </div>
       </div>
     </footer>

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import SmartImage from "./SmartImage";
 
-const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export default function ProjectModal({ project, onClose }) {
   const [active, setActive] = useState(0); // index of the visible gallery image
@@ -13,18 +14,19 @@ export default function ProjectModal({ project, onClose }) {
   const go = (step) => setActive((i) => (i + step + total) % total);
 
   useEffect(() => {
-    // 1. Lock background scroll while the modal is open, restore on close.
+    //Lock background scroll while the modal is open, restore on close.
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // 2. Move focus into the dialog.
+    //Move focus into the dialog.
     closeBtnRef.current?.focus();
 
-    // 3. Keyboard: Escape closes, arrows switch images, Tab is trapped inside.
+    //Keyboard: Escape closes, arrows switch images, Tab is trapped inside.
     const onKeyDown = (e) => {
       if (e.key === "Escape") return onClose();
       if (e.key === "ArrowRight") return setActive((i) => (i + 1) % total);
-      if (e.key === "ArrowLeft") return setActive((i) => (i - 1 + total) % total);
+      if (e.key === "ArrowLeft")
+        return setActive((i) => (i - 1 + total) % total);
 
       if (e.key === "Tab" && dialogRef.current) {
         const nodes = dialogRef.current.querySelectorAll(FOCUSABLE);
@@ -92,17 +94,32 @@ export default function ProjectModal({ project, onClose }) {
           <div className="border-b border-stone p-5 md:col-span-3 md:border-b-0 md:border-r md:p-8">
             <div className="aspect-[4/3] overflow-hidden border border-stone">
               {/* key=src forces a fresh image (and fresh fallback state) per slide */}
-              <SmartImage key={current.src} src={current.src} alt={current.alt} className="h-full w-full object-cover" />
+              <SmartImage
+                key={current.src}
+                src={current.src}
+                alt={current.alt}
+                className="h-full w-full object-cover"
+              />
             </div>
 
             <div className="mt-4 flex items-center justify-between">
-              <button type="button" onClick={() => go(-1)} className="meta min-h-11 pr-4 hover:text-bronze" aria-label="Previous image">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                className="meta min-h-11 pr-4 hover:text-bronze"
+                aria-label="Previous image"
+              >
                 ← Prev
               </button>
               <p className="meta text-charcoal/60" aria-live="polite">
                 {active + 1} / {total}
               </p>
-              <button type="button" onClick={() => go(1)} className="meta min-h-11 pl-4 hover:text-bronze" aria-label="Next image">
+              <button
+                type="button"
+                onClick={() => go(1)}
+                className="meta min-h-11 pl-4 hover:text-bronze"
+                aria-label="Next image"
+              >
                 Next →
               </button>
             </div>
@@ -117,10 +134,16 @@ export default function ProjectModal({ project, onClose }) {
                   aria-label={`Show image ${i + 1}`}
                   aria-current={i === active}
                   className={`aspect-[4/3] overflow-hidden border-2 transition-colors ${
-                    i === active ? "border-bronze" : "border-transparent hover:border-stone"
+                    i === active
+                      ? "border-bronze"
+                      : "border-transparent hover:border-stone"
                   }`}
                 >
-                  <SmartImage src={img.src} alt={img.alt} className="h-full w-full object-cover" />
+                  <SmartImage
+                    src={img.src}
+                    alt={img.alt}
+                    className="h-full w-full object-cover"
+                  />
                 </button>
               ))}
             </div>
@@ -128,13 +151,19 @@ export default function ProjectModal({ project, onClose }) {
 
           {/* Specs + brief */}
           <div className="p-5 md:col-span-2 md:p-8">
-            <h3 id="modal-title" className="font-display text-3xl font-medium leading-tight md:text-4xl">
+            <h3
+              id="modal-title"
+              className="font-display text-3xl font-medium leading-tight md:text-4xl"
+            >
               {project.title}
             </h3>
 
             <dl className="mt-8 border-t border-stone">
               {specs.map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-6 border-b border-stone py-3">
+                <div
+                  key={label}
+                  className="flex justify-between gap-6 border-b border-stone py-3"
+                >
                   <dt className="meta text-charcoal/60">{label}</dt>
                   <dd className="text-right text-sm">{value}</dd>
                 </div>
@@ -142,7 +171,9 @@ export default function ProjectModal({ project, onClose }) {
             </dl>
 
             <h4 className="meta mt-8 text-bronze">Design Brief</h4>
-            <p className="mt-3 text-sm leading-relaxed md:text-base">{project.brief}</p>
+            <p className="mt-3 text-sm leading-relaxed md:text-base">
+              {project.brief}
+            </p>
           </div>
         </div>
       </div>
