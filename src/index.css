@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-limestone: #efece6; /* primary background */
+  --color-charcoal: #1c1c1c; /* primary text*/
+  --color-bronze: #6b654b; /* accent / CTA / active states */
+  --color-stone: #d8d3c8; /* hairlines, dividers, subtle surfaces */
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Manrope", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--color-limestone);
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* One consistent, visible keyboard focus style */
+  :focus-visible {
+    outline: 1px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* "Accent / Mono" role from the brief: tracked uppercase Manrope */
+  .meta {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+}
